@@ -1171,14 +1171,9 @@ class Edge:
         if isinstance(rom_result, str):
             return rom_result
         else:
-            result = '['
-            for edge in rom_result:
-                if isinstance(edge, Edge):
-                    result += edge.json()
-                else:
-                    result += str(edge)
-            result += ']'
-            return result
+            serialized_edges = (edge.json() if isinstance(edge, Edge) else str(edge)
+                                for edge in rom_result)
+            return '[' + ', '.join(serialized_edges) + ']'
 
 
 class NumEdge(Edge):
